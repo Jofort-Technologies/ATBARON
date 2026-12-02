@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172129">
+<title>Contact Us | ATBARON GLOBAL ENTERPRISES</title>
+<meta name="description" content="Contact ATBARON GLOBAL ENTERPRISES for industrial chemical supply, raw materials, regulatory affairs consultancy and analytical services.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --orange:#C45B24;
+ --orange-dark:#A74719;
+ --blue:#168BEA;
+ --blue-dark:#0869B7;
+ --charcoal:#202A32;
+ --dark:#172129;
+ --grey:#68747D;
+ --light:#F5F6F7;
+ --white:#fff;
+ --border:#E5E8EA;
+ --heading:'Manrope',sans-serif;
+ --body:'DM Sans',sans-serif;
+ --container:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);color:var(--charcoal);background:#fff;line-height:1.7;overflow-x:hidden}
+body.loading{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(var(--container),calc(100% - 80px));margin:auto}
+
+/* PRELOADER */
+.preloader{position:fixed;inset:0;background:var(--dark);z-index:99999;display:flex;align-items:center;justify-content:center;transition:.7s}
+.preloader.hide{opacity:0;visibility:hidden}
+.loader-content{text-align:center;color:#fff}
+.loader-symbol{display:flex;gap:5px;justify-content:center;margin-bottom:22px}
+.loader-symbol span{width:5px;height:29px;background:var(--orange);animation:wave .9s infinite ease-in-out}
+.loader-symbol span:nth-child(2){background:var(--blue);animation-delay:.15s}
+.loader-symbol span:nth-child(3){background:#fff;animation-delay:.3s}
+.loader-content h2{font-family:var(--heading);font-size:34px;letter-spacing:5px;font-weight:800}
+.loader-content h2 span{color:var(--orange)}
+.loader-content p{font-size:10px;letter-spacing:5px;margin-top:4px;color:#AEB9C1}
+.loader-track{width:180px;height:2px;background:#394650;margin:30px auto 0;overflow:hidden}
+.loader-progress{width:40%;height:100%;background:var(--blue);animation:progress 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes progress{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
+
+/* HEADER */
+.header{position:fixed;width:100%;top:0;left:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.05);transition:.3s}
+.header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.07)}
+.nav-container{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{width:43px;height:43px;background:var(--charcoal);position:relative;display:grid;place-items:center;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand-mark:after{content:"";position:absolute;width:100%;height:4px;background:var(--orange);bottom:0;left:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-family:var(--heading);font-size:17px;letter-spacing:1.5px;font-weight:800}
+.brand-text small{font-size:8px;letter-spacing:2.5px;color:var(--grey);margin-top:4px}
+.navigation{display:flex;align-items:center;gap:28px}
+.nav-link{font-size:12px;font-weight:600;color:#59646C;position:relative;transition:.3s}
+.nav-link:after{content:"";position:absolute;width:0;height:2px;background:var(--orange);left:0;bottom:-9px;transition:.3s}
+.nav-link:hover,.nav-link.active{color:var(--charcoal)}
+.nav-link:hover:after,.nav-link.active:after{width:100%}
+.nav-cta{background:var(--charcoal);color:#fff;padding:13px 19px;font-size:11px;font-weight:600;transition:.3s}
+.nav-cta:hover{background:var(--orange)}
+.menu-toggle{display:none;background:none;border:0;width:35px;height:35px}
+.menu-toggle span{display:block;height:2px;width:25px;background:var(--charcoal);margin:6px auto;transition:.3s}
+.menu-toggle.active span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-toggle.active span:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* HERO */
+.page-hero{min-height:400px;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:140px 0 70px;margin-top:88px}
+.page-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,24,32,.96),rgba(13,24,32,.72)),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85") center/cover}
+.page-hero .container{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:2.5px;font-weight:700;color:var(--orange)}
+.page-hero .eyebrow{color:#E89B70}
+.page-hero h1{font-family:var(--heading);font-size:clamp(42px,6vw,68px);line-height:1.12;letter-spacing:-3px;margin:20px 0 15px;max-width:800px}
+.page-hero p{max-width:650px;color:#D0D8DE;font-size:14px;line-height:1.9}
+
+/* INTRO */
+.section-padding{padding:85px 0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.intro-grid h2{font-family:var(--heading);font-size:clamp(35px,4.5vw,54px);line-height:1.2;letter-spacing:-2px}
+.intro-grid h2 span{color:var(--orange)}
+.intro-copy p{font-size:13px;color:var(--grey);margin-bottom:15px}
+
+/* CONTACT LAYOUT */
+.contact-section{background:var(--light);padding:95px 0}
+.contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+.contact-info{background:var(--dark);color:#fff;padding:42px 35px;position:relative;overflow:hidden}
+.contact-info:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-100px;bottom:-100px}
+.contact-info h2{font-family:var(--heading);font-size:30px;line-height:1.25;margin:15px 0}
+.contact-info>p{font-size:12px;color:#C2CDD4;margin-bottom:35px}
+.contact-detail{display:flex;gap:15px;padding:20px 0;border-top:1px solid rgba(255,255,255,.13)}
+.contact-icon{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#E89B70;font-size:17px}
+.contact-detail small{display:block;font-size:9px;letter-spacing:1.5px;color:#AEB9C1;margin-bottom:5px}
+.contact-detail a,.contact-detail strong{font-size:12px;color:#fff;font-weight:600;overflow-wrap:anywhere}
+.contact-detail a:hover{color:#E89B70}
+.contact-info-note{font-size:11px;color:#AEB9C1;margin-top:25px;line-height:1.8}
+
+/* FORM */
+.contact-form-wrap{background:#fff;padding:42px 40px;box-shadow:0 15px 40px rgba(25,39,49,.05)}
+.form-heading{margin-bottom:30px}
+.form-heading .eyebrow{color:var(--orange)}
+.form-heading h2{font-family:var(--heading);font-size:30px;line-height:1.3;margin:12px 0}
+.form-heading p{font-size:12px;color:var(--grey)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:11px;font-weight:700;color:var(--charcoal)}
+.form-group label span{color:var(--orange)}
+.form-group input,.form-group select,.form-group textarea{
+ width:100%;border:1px solid var(--border);background:#fff;padding:14px 15px;
+ outline:none;font-size:12px;color:var(--charcoal);border-radius:0;transition:.25s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,139,234,.08)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#A3ADB4}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2368747D' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:35px}
+.form-group textarea{min-height:135px;resize:vertical;line-height:1.7}
+.form-hint{font-size:10px;color:#929BA1}
+.submit-btn{width:100%;border:0;background:var(--orange);color:#fff;padding:17px 20px;font-size:12px;font-weight:700;margin-top:25px;display:flex;align-items:center;justify-content:center;gap:15px;transition:.3s}
+.submit-btn:hover{background:var(--orange-dark);transform:translateY(-2px)}
+.form-notice{font-size:10px;color:var(--grey);margin-top:15px;line-height:1.7}
+.form-status{display:none;padding:13px;margin-top:15px;font-size:12px;background:#F0F6FA;border-left:3px solid var(--blue);color:var(--charcoal)}
+.form-status.show{display:block}
+
+/* OTHER CONTACT OPTIONS */
+.options-section{padding:95px 0;background:#fff}
+.section-heading{max-width:750px;margin-bottom:45px}
+.section-heading h2{font-family:var(--heading);font-size:clamp(34px,4.4vw,52px);line-height:1.2;letter-spacing:-2px;margin:16px 0}
+.section-heading h2 span{color:var(--blue)}
+.section-heading p{font-size:13px;color:var(--grey);max-width:650px}
+.options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.option-card{padding:30px;background:var(--light);border:1px solid var(--border);transition:.3s}
+.option-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(25,39,49,.06)}
+.option-icon{width:45px;height:45px;background:var(--dark);color:#fff;display:grid;place-items:center;font-size:18px;margin-bottom:20px}
+.option-card h3{font-family:var(--heading);font-size:18px;margin-bottom:10px}
+.option-card p{font-size:12px;color:var(--grey);margin-bottom:17px}
+.option-card a{font-size:11px;font-weight:700;color:var(--orange);border-bottom:1px solid var(--orange);padding-bottom:5px}
+
+/* LOCATION */
+.location-section{background:var(--dark);color:#fff;padding:75px 0}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.location-grid h2{font-family:var(--heading);font-size:clamp(32px,4vw,47px);line-height:1.2;letter-spacing:-2px;margin:16px 0}
+.location-grid h2 span{color:#A7CFF0}
+.location-grid p{font-size:13px;color:#C2CDD4;max-width:520px}
+.location-address{padding:27px;border:1px solid rgba(255,255,255,.17);margin-top:25px}
+.location-address small{font-size:9px;letter-spacing:2px;color:#E89B70}
+.location-address strong{display:block;font-family:var(--heading);font-size:16px;margin-top:10px;line-height:1.7}
+.location-note{font-size:10px;color:#AEB9C1;margin-top:15px}
+
+/* CTA AND FOOTER */
+.page-cta{padding:75px 0;background:var(--light)}
+.page-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+.page-cta h2{font-family:var(--heading);font-size:clamp(29px,4vw,44px);line-height:1.2;max-width:700px}
+.page-cta p{font-size:13px;color:var(--grey);margin-top:12px;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:16px 23px;border:1px solid transparent;font-size:11px;font-weight:700;transition:.3s}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-3px)}
+.footer{background:#111A20;color:#fff;padding:55px 0 25px}
+.footer-main{display:flex;align-items:center;justify-content:space-between;gap:35px;padding-bottom:40px;border-bottom:1px solid #34404A}
+.footer-brand .brand-text strong{color:#fff}
+.footer-main>p{font-size:12px;color:#AEB9C1;max-width:350px}
+.footer-cta{font-size:12px;color:#fff;border-bottom:1px solid var(--orange);padding-bottom:7px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:25px;font-size:10px;color:#AEB9C1}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a:hover{color:#fff}
+.back-top{color:#E89B70}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:1000px){
+ .navigation{gap:17px}
+ .nav-link{font-size:11px}
+ .nav-cta{padding:12px}
+ .contact-layout{gap:25px}
+ .contact-info{padding:35px 25px}
+ .contact-form-wrap{padding:35px 25px}
+}
+@media(max-width:768px){
+ .container{width:calc(100% - 40px)}
+ .nav-container{min-height:75px}
+ .brand-mark{width:39px;height:39px}
+ .brand-text strong{font-size:15px}
+ .navigation{display:none;position:absolute;top:75px;left:0;width:100%;background:#fff;padding:22px 25px 28px;box-shadow:0 15px 25px rgba(0,0,0,.08);flex-direction:column;align-items:flex-start;gap:23px}
+ .navigation.open{display:flex}
+ .nav-link{font-size:13px}
+ .nav-cta{display:none}
+ .menu-toggle{display:block}
+ .page-hero{margin-top:75px;min-height:340px;padding:105px 0 55px}
+ .page-hero h1{font-size:44px;letter-spacing:-2px}
+ .section-padding,.contact-section,.options-section{padding:70px 0}
+ .intro-grid{grid-template-columns:1fr;gap:22px}
+ .contact-layout{grid-template-columns:1fr;gap:25px}
+ .options-grid{grid-template-columns:1fr}
+ .location-grid{grid-template-columns:1fr;gap:30px}
+ .page-cta-inner{align-items:flex-start;flex-direction:column}
+ .footer-main{align-items:flex-start;flex-direction:column}
+ .footer-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:560px){
+ .page-hero h1{font-size:38px}
+ .form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
+ .contact-form-wrap{padding:28px 20px}
+ .contact-info{padding:32px 22px}
+ .form-heading h2{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none;transition:none}
+ *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body class="loading">
+
+<div class="preloader" id="preloader">
+ <div class="loader-content">
+  <div class="loader-symbol"><span></span><span></span><span></span></div>
+  <h2>ATBARON<span>.</span></h2>
+  <p>GLOBAL ENTERPRISES</p>
+  <div class="loader-track"><div class="loader-progress"></div></div>
+ </div>
+</div>
+
+<header class="header" id="header">
+ <div class="container nav-container">
+  <a class="brand" href="index.html">
+   <div class="brand-mark"><img src="images/atbaron-logo.png" alt="ATBARON Global Enterprises logo"></div>
+   <div class="brand-text"><strong>ATBARON</strong><small>GLOBAL ENTERPRISES</small></div>
+  </a>
+
+  <nav class="navigation" id="navigation">
+   <a class="nav-link" href="index.html">Home</a>
+   <a class="nav-link" href="about.html">About Us</a>
+   <a class="nav-link" href="products.html">Products &amp; Services</a>
+   <a class="nav-link" href="industries.html">Industries</a>
+   <a class="nav-link active" href="contact.html">Contact</a>
+  </nav>
+
+  <a class="nav-cta" href="#enquiry">Send an Enquiry</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+   <span></span><span></span>
+  </button>
+ </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+ <div class="container">
+  <span class="eyebrow">CONTACT ATBARON</span>
+  <h1>Let's discuss what your business needs.</h1>
+  <p>Whether you are looking for industrial chemicals, raw materials, regulatory consultancy or analytical services, our team welcomes your enquiry.</p>
+ </div>
+</section>
+
+<section class="section-padding">
+ <div class="container">
+  <div class="intro-grid">
+   <div class="reveal">
+    <span class="eyebrow">GET IN TOUCH</span>
+    <h2 style="margin-top:18px">A good working relationship begins with <span> a conversation.</span></h2>
+   </div>
+
+   <div class="intro-copy reveal">
+    <p>At ATBARON GLOBAL ENTERPRISES, we understand that every business has specific requirements. You may be sourcing materials for production, exploring a technical service or seeking information about a particular industrial application.</p>
+    <p>Tell us what you are looking for and provide as much relevant information as possible. Details such as the product category, intended application, quantity and technical specifications can help us understand your request.</p>
+    <p>You can contact us directly by telephone, email or WhatsApp, or use the enquiry form on this page.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact-section" id="enquiry">
+ <div class="container">
+  <div class="contact-layout">
+
+   <aside class="contact-info reveal">
+    <span class="eyebrow">CONTACT INFORMATION</span>
+    <h2>We're ready to hear from you.</h2>
+    <p>Use any of the contact details below to reach ATBARON GLOBAL ENTERPRISES.</p>
+
+    <div class="contact-detail">
+     <div class="contact-icon">☎</div>
+     <div>
+      <small>PHONE NUMBER</small>
+      <a href="tel:+2348137577808">+234 813 757 7808</a>
+     </div>
+    </div>
+
+    <div class="contact-detail">
+     <div class="contact-icon">✉</div>
+     <div>
+      <small>EMAIL ADDRESS</small>
+      <a href="mailto:info@atbaron.com">info@atbaron.com</a>
+     </div>
+    </div>
+
+    <div class="contact-detail">
+     <div class="contact-icon">⌖</div>
+     <div>
+      <small>OFFICE ADDRESS</small>
+      <strong>4 Orelope Street, Orelope Bus Stop, Egbeda, Lagos.</strong>
+     </div>
+    </div>
+
+    <div class="contact-detail">
+     <div class="contact-icon">◉</div>
+     <div>
+      <small>WHATSAPP</small>
+      <a href="https://wa.me/2348137577808" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+     </div>
+    </div>
+
+    <p class="contact-info-note">For product and service enquiries, please include the relevant details of your requirement so we can better understand your request.</p>
+   </aside>
+
+   <div class="contact-form-wrap reveal">
+    <div class="form-heading">
+     <span class="eyebrow">SEND AN ENQUIRY</span>
+     <h2>Tell us what you need.</h2>
+     <p>Complete the form below. Fields marked with an asterisk are required.</p>
+    </div>
+
+    <form id="contactForm">
+     <div class="form-grid">
+
+      <div class="form-group">
+       <label for="fullName">Full Name <span>*</span></label>
+       <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+       <label for="companyName">Company / Organisation</label>
+       <input type="text" id="companyName" name="companyName" placeholder="Enter company name">
+      </div>
+
+      <div class="form-group">
+       <label for="email">Email Address <span>*</span></label>
+       <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group">
+       <label for="phone">Phone Number <span>*</span></label>
+       <input type="tel" id="phone" name="phone" placeholder="+234..." required>
+      </div>
+
+      <div class="form-group full">
+       <label for="enquiryType">What are you enquiring about? <span>*</span></label>
+       <select id="enquiryType" name="enquiryType" required>
+        <option value="">Select an enquiry category</option>
+        <option value="Paints and Coatings">Paints &amp; Coatings</option>
+        <option value="Adhesives">Adhesives</option>
+        <option value="Printing Inks">Printing Inks</option>
+        <option value="Construction Chemicals">Construction Chemicals</option>
+        <option value="Industrial Chemical Supply">Industrial Chemical Supply</option>
+        <option value="Regulatory Affairs Consultancy">Regulatory Affairs Consultancy</option>
+        <option value="Chemistry and Analytical Services">Chemistry &amp; Analytical Services</option>
+        <option value="Industrial Solutions">Industrial Solutions</option>
+        <option value="Other Enquiry">Other Enquiry</option>
+       </select>
+      </div>
+
+      <div class="form-group">
+       <label for="quantity">Quantity Required</label>
+       <input type="text" id="quantity" name="quantity" placeholder="e.g. 100 litres, 500 kg">
+      </div>
+
+      <div class="form-group">
+       <label for="location">Delivery / Service Location</label>
+       <input type="text" id="location" name="location" placeholder="Enter location">
+      </div>
+
+      <div class="form-group full">
+       <label for="requirements">Additional Requirements <span>*</span></label>
+       <textarea id="requirements" name="requirements" placeholder="Describe the product, intended application, specifications or service you require..." required></textarea>
+       <span class="form-hint">Include any relevant technical details, specifications or questions.</span>
+      </div>
+
+     </div>
+
+     <button type="submit" class="submit-btn">
+      <span>Prepare Enquiry Email</span>
+      <span>→</span>
+     </button>
+
+     <p class="form-notice">Submitting this form opens your default email application with your enquiry details prepared. You will need to send the email from that application.</p>
+     <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+    </form>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="options-section">
+ <div class="container">
+  <div class="section-heading reveal">
+   <span class="eyebrow">OTHER WAYS TO REACH US</span>
+   <h2>Choose how you would like to <span>connect.</span></h2>
+   <p>For a quick question or a more detailed business enquiry, you can contact us through any of the following channels.</p>
+  </div>
+
+  <div class="options-grid">
+   <article class="option-card reveal">
+    <div class="option-icon">☎</div>
+    <h3>Call Our Team</h3>
+    <p>Speak with us directly about your product requirements, service enquiries or other business questions.</p>
+    <a href="tel:+2348137577808">+234 813 757 7808 →</a>
+   </article>
+
+   <article class="option-card reveal">
+    <div class="option-icon">✉</div>
+    <h3>Send an Email</h3>
+    <p>Send a detailed message about your requirements, including any relevant product or technical information.</p>
+    <a href="mailto:info@atbaron.com">info@atbaron.com →</a>
+   </article>
+
+   <article class="option-card reveal">
+    <div class="option-icon">◉</div>
+    <h3>WhatsApp</h3>
+    <p>Start a WhatsApp conversation to make an initial enquiry or ask how to proceed with a request.</p>
+    <a href="https://wa.me/2348137577808" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="location-section">
+ <div class="container">
+  <div class="location-grid">
+   <div class="reveal">
+    <span class="eyebrow">OUR LOCATION</span>
+    <h2>Connect with ATBARON in <span>Lagos, Nigeria.</span></h2>
+    <p>For enquiries relating to industrial chemicals, raw materials and professional services, you can reach us using the contact information provided on this page.</p>
+   </div>
+
+   <div class="reveal">
+    <div class="location-address">
+     <small>ATBARON GLOBAL ENTERPRISES</small>
+     <strong>4 Orelope Street,<br>Orelope Bus Stop,<br>Egbeda, Lagos, Nigeria.</strong>
+    </div>
+    <p class="location-note">Please contact us before visiting to discuss your enquiry and confirm any necessary arrangements.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page-cta">
+ <div class="container page-cta-inner">
+  <div>
+   <h2>Have a requirement you would like to discuss?</h2>
+   <p>We welcome enquiries from manufacturers, businesses and organisations seeking industrial materials or specialist support.</p>
+  </div>
+  <a class="btn btn-primary" href="mailto:info@atbaron.com">Email ATBARON </a>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-main">
+   <a class="brand footer-brand" href="index.html">
+    <div class="brand-mark"><img src="images/atbaron-logo.png" alt="ATBARON Global Enterprises logo"></div>
+    <div class="brand-text"><strong>ATBARON</strong><small>GLOBAL ENTERPRISES</small></div>
+   </a>
+   <p>Industrial chemicals, raw materials and technical solutions for industrial applications.</p>
+   <a class="footer-cta" href="#enquiry">Start an enquiry</a>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="currentYear"></span> ATBARON GLOBAL ENTERPRISES. All rights reserved.</span>
+   <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products &amp; Services</a>
+    <a href="industries.html">Industries</a>
+    <a href="contact.html">Contact</a>
+   </div>
+   <a class="back-top" href="#">BACK TO TOP ↑</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+/* PRELOADER */
+const preloader = document.getElementById("preloader");
+
+function hidePreloader(){
+ if(!preloader) return;
+ preloader.classList.add("hide");
+ document.body.classList.remove("loading");
+}
+
+window.addEventListener("load",()=>setTimeout(hidePreloader,350));
+setTimeout(hidePreloader,4000);
+
+/* HEADER SCROLL EFFECT */
+const header = document.getElementById("header");
+
+function updateHeader(){
+ if(header) header.classList.toggle("scrolled",window.scrollY > 40);
+}
+
+window.addEventListener("scroll",updateHeader,{passive:true});
+updateHeader();
+
+/* MOBILE MENU */
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+function closeMenu(){
+ navigation.classList.remove("open");
+ menuToggle.classList.remove("active");
+ menuToggle.setAttribute("aria-expanded","false");
+ menuToggle.setAttribute("aria-label","Open navigation menu");
+}
+
+menuToggle.addEventListener("click",()=>{
+ navigation.classList.toggle("open");
+ menuToggle.classList.toggle("active");
+
+ const isOpen = navigation.classList.contains("open");
+ menuToggle.setAttribute("aria-expanded",String(isOpen));
+ menuToggle.setAttribute("aria-label",isOpen ? "Close navigation menu" : "Open navigation menu");
+});
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+ link.addEventListener("click",closeMenu);
+});
+
+document.addEventListener("click",event=>{
+ if(!navigation.contains(event.target) && !menuToggle.contains(event.target)){
+  closeMenu();
+ }
+});
+
+window.addEventListener("resize",()=>{
+ if(window.innerWidth > 768) closeMenu();
+});
+
+/* ACTIVE NAVIGATION */
+const currentPage = (location.pathname.split("/").pop() || "contact.html").toLowerCase();
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+ const linkPage = link.getAttribute("href").split("#")[0].toLowerCase();
+ link.classList.toggle("active",linkPage === currentPage);
+});
+
+/* SCROLL REVEAL */
+const revealElements = document.querySelectorAll(".reveal");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if("IntersectionObserver" in window && !reducedMotion){
+ const observer = new IntersectionObserver((entries,observer)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12});
+
+ revealElements.forEach(element=>observer.observe(element));
+}else{
+ revealElements.forEach(element=>element.classList.add("visible"));
+}
+
+/* CONTACT FORM */
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+contactForm.addEventListener("submit",function(event){
+ event.preventDefault();
+
+ if(!contactForm.checkValidity()){
+  contactForm.reportValidity();
+  return;
+ }
+
+ const data = new FormData(contactForm);
+
+ const fullName = data.get("fullName").trim();
+ const companyName = data.get("companyName").trim() || "Not provided";
+ const email = data.get("email").trim();
+ const phone = data.get("phone").trim();
+ const enquiryType = data.get("enquiryType");
+ const quantity = data.get("quantity").trim() || "Not specified";
+ const location = data.get("location").trim() || "Not specified";
+ const requirements = data.get("requirements").trim();
+
+ const subject = "Website Enquiry - " + enquiryType;
+
+ const body =
+`ATBARON GLOBAL ENTERPRISES - WEBSITE ENQUIRY
+
+CONTACT DETAILS
+Full Name: ${fullName}
+Company / Organisation: ${companyName}
+Email Address: ${email}
+Phone Number: ${phone}
+
+ENQUIRY DETAILS
+Enquiry Category: ${enquiryType}
+Quantity Required: ${quantity}
+Delivery / Service Location: ${location}
+
+ADDITIONAL REQUIREMENTS
+${requirements}
+
+--------------------------------
+This enquiry was prepared through the ATBARON website contact form.`;
+
+ const mailto =
+ "mailto:info@atbaron.com" +
+ "?subject=" + encodeURIComponent(subject) +
+ "&body=" + encodeURIComponent(body);
+
+ formStatus.textContent = "Your enquiry details are ready. Your email application should open with the message prepared. Please review it and press Send to submit your enquiry.";
+ formStatus.classList.add("show");
+
+ window.location.href = mailto;
+});
+
+/* COPYRIGHT YEAR */
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
