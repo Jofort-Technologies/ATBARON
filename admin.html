@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172129">
+<title>Products & Services | ATBARON GLOBAL ENTERPRISES</title>
+<meta name="description" content="Explore ATBARON GLOBAL ENTERPRISES industrial chemical categories, raw materials and technical services.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --orange:#C45B24;
+ --orange-dark:#A74719;
+ --blue:#168BEA;
+ --blue-dark:#0869B7;
+ --charcoal:#202A32;
+ --dark:#172129;
+ --grey:#68747D;
+ --light:#F5F6F7;
+ --white:#fff;
+ --border:#E5E8EA;
+ --heading:'Manrope',sans-serif;
+ --body:'DM Sans',sans-serif;
+ --container:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);color:var(--charcoal);background:#fff;line-height:1.7;overflow-x:hidden}
+body.loading{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(var(--container),calc(100% - 80px));margin:auto}
+.section-padding{padding:105px 0}
+
+/* PRELOADER */
+.preloader{position:fixed;inset:0;background:var(--dark);z-index:99999;display:flex;align-items:center;justify-content:center;transition:.7s}
+.preloader.hide{opacity:0;visibility:hidden}
+.loader-content{text-align:center;color:#fff}
+.loader-symbol{display:flex;gap:5px;justify-content:center;margin-bottom:22px}
+.loader-symbol span{width:5px;height:29px;background:var(--orange);animation:wave .9s infinite ease-in-out}
+.loader-symbol span:nth-child(2){background:var(--blue);animation-delay:.15s}
+.loader-symbol span:nth-child(3){background:#fff;animation-delay:.3s}
+.loader-content h2{font-family:var(--heading);font-size:34px;letter-spacing:5px;font-weight:800}
+.loader-content h2 span{color:var(--orange)}
+.loader-content p{font-size:10px;letter-spacing:5px;margin-top:4px;color:#AEB9C1}
+.loader-track{width:180px;height:2px;background:#394650;margin:30px auto 0;overflow:hidden}
+.loader-progress{width:40%;height:100%;background:var(--blue);animation:progress 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes progress{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
+
+/* HEADER */
+.header{position:fixed;width:100%;top:0;left:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.05);transition:.3s}
+.header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.07)}
+.nav-container{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{width:43px;height:43px;background:var(--charcoal);position:relative;display:grid;place-items:center;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand-mark:after{content:"";position:absolute;width:100%;height:4px;background:var(--orange);bottom:0;left:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-family:var(--heading);font-size:17px;letter-spacing:1.5px;font-weight:800}
+.brand-text small{font-size:8px;letter-spacing:2.5px;color:var(--grey);margin-top:4px}
+.navigation{display:flex;align-items:center;gap:28px}
+.nav-link{font-size:12px;font-weight:600;color:#59646C;position:relative;transition:.3s}
+.nav-link:after{content:"";position:absolute;width:0;height:2px;background:var(--orange);left:0;bottom:-9px;transition:.3s}
+.nav-link:hover,.nav-link.active{color:var(--charcoal)}
+.nav-link:hover:after,.nav-link.active:after{width:100%}
+.nav-cta{background:var(--charcoal);color:#fff;padding:13px 19px;font-size:11px;font-weight:600;transition:.3s}
+.nav-cta:hover{background:var(--orange)}
+.menu-toggle{display:none;background:none;border:0;width:35px;height:35px}
+.menu-toggle span{display:block;height:2px;width:25px;background:var(--charcoal);margin:6px auto;transition:.3s}
+.menu-toggle.active span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-toggle.active span:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* PAGE HERO */
+.page-hero{min-height:420px;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:145px 0 75px;margin-top:88px}
+.page-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,24,32,.96),rgba(13,24,32,.72)),url("https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1800&q=85") center/cover}
+.page-hero .container{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:2.5px;font-weight:700;color:var(--orange)}
+.page-hero .eyebrow{color:#E89B70}
+.page-hero h1{font-family:var(--heading);font-size:clamp(42px,6vw,70px);line-height:1.12;letter-spacing:-3px;margin:20px 0 15px;max-width:850px}
+.page-hero p{max-width:650px;color:#D0D8DE;font-size:14px;line-height:1.9}
+
+/* SHARED SECTION STYLING */
+.section-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:55px}
+.section-number{font-size:10px;color:#929BA1;letter-spacing:1.5px}
+.section-heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;margin-bottom:55px}
+.section-heading-row h2{font-family:var(--heading);font-size:clamp(36px,4.5vw,54px);line-height:1.2;letter-spacing:-2px}
+.section-heading-row h2 span{color:var(--blue)}
+.section-heading-row>p{max-width:400px;font-size:13px;color:var(--grey)}
+
+/* PRODUCT CARDS */
+.products{background:var(--light)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product-card{background:#fff;border:1px solid #ECEFF0;transition:transform .35s,box-shadow .35s}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(25,39,49,.09)}
+.product-image{height:220px;position:relative;background-size:cover;background-position:center;overflow:hidden}
+.product-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,28,.55),transparent 65%);transition:.3s}
+.product-card:hover .product-image:after{background:linear-gradient(0deg,rgba(10,20,28,.15),rgba(10,20,28,.1))}
+.paint-image{background-image:url("https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=85")}
+.adhesive-image{background-image:url("https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=700&q=85")}
+.ink-image{background-image:url("https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=700&q=85")}
+.construction-image{background-image:url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=85")}
+.product-index{position:absolute;top:15px;left:16px;color:#fff;font-size:11px;z-index:2;font-weight:700}
+.product-info{padding:25px 20px 28px}
+.card-category{font-size:8px;letter-spacing:1.8px;color:var(--orange);font-weight:700}
+.product-info h3{font-family:var(--heading);font-size:18px;margin:12px 0}
+.product-info p{font-size:12px;color:var(--grey);line-height:1.8}
+.card-link{display:inline-flex;gap:18px;margin-top:20px;padding-bottom:7px;border-bottom:1px solid var(--orange);font-size:11px;font-weight:700}
+.card-link span{color:var(--orange)}
+
+/* EXPANDED CATEGORY DETAILS */
+.content-band{padding:95px 0;background:var(--light)}
+.content-band.white{background:#fff}
+.content-heading{max-width:760px;margin-bottom:48px}
+.content-heading h2{font-family:var(--heading);font-size:clamp(34px,4.4vw,52px);line-height:1.18;letter-spacing:-2px;margin:16px 0}
+.content-heading h2 span{color:var(--blue)}
+.content-heading p{max-width:700px;color:var(--grey);font-size:14px}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.detail-card{background:#fff;border:1px solid var(--border);padding:30px;min-height:225px;transition:.3s}
+.content-band.white .detail-card{background:var(--light)}
+.detail-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px rgba(25,39,49,.07)}
+.detail-no{font-size:10px;letter-spacing:2px;color:var(--orange);font-weight:700}
+.detail-card h3{font-family:var(--heading);font-size:19px;margin:18px 0 10px}
+.detail-card p{font-size:13px;color:var(--grey)}
+
+/* SERVICES */
+.services{background:#fff}
+.services-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}
+.services-intro h2{font-family:var(--heading);font-size:clamp(36px,4.5vw,55px);line-height:1.2;letter-spacing:-2px;margin:20px 0}
+.services-intro h2 span{color:var(--blue)}
+.services-intro p{font-size:13px;color:var(--grey);margin-bottom:28px}
+.orange-tag{font-size:9px;letter-spacing:2px;font-weight:700;color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:16px 23px;border:1px solid transparent;font-size:11px;font-weight:700;transition:.3s}
+.btn-dark{background:var(--charcoal);color:#fff}
+.btn-dark:hover{background:var(--blue-dark);transform:translateY(-3px)}
+.service-list{border-top:1px solid var(--border)}
+.service-item{display:grid;grid-template-columns:55px 1fr;gap:20px;padding:25px 0;border-bottom:1px solid var(--border)}
+.service-number{font-family:var(--heading);font-size:22px;color:var(--orange);font-weight:700}
+.service-item h3{font-family:var(--heading);font-size:18px;margin-bottom:7px}
+.service-item p{font-size:12px;color:var(--grey);max-width:600px}
+.service-detail{background:var(--light);padding:22px 25px;border-left:3px solid var(--orange);margin-top:25px}
+.service-detail p{font-size:12px;color:var(--grey)}
+
+/* ENQUIRY GUIDANCE */
+.process-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.process-card{padding:26px 22px;border-top:2px solid var(--blue);background:#fff}
+.process-card strong{display:block;font-family:var(--heading);font-size:16px;margin:15px 0 8px}
+.process-card p{font-size:12px;color:var(--grey)}
+.process-card span{font-size:11px;color:var(--orange);font-weight:800;letter-spacing:1px}
+.product-note{font-size:11px;color:#7A858D;margin-top:24px}
+
+/* CTA AND FOOTER */
+.page-cta{padding:76px 0;background:var(--dark);color:#fff}
+.page-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+.page-cta h2{font-family:var(--heading);font-size:clamp(30px,4vw,46px);line-height:1.2;max-width:690px}
+.page-cta p{font-size:13px;color:#C2CDD4;margin-top:12px;max-width:620px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-3px)}
+.footer{background:#111A20;color:#fff;padding:55px 0 25px}
+.footer-main{display:flex;align-items:center;justify-content:space-between;gap:35px;padding-bottom:40px;border-bottom:1px solid #34404A}
+.footer-brand .brand-text strong{color:#fff}
+.footer-main>p{font-size:12px;color:#AEB9C1;max-width:350px}
+.footer-cta{font-size:12px;color:#fff;border-bottom:1px solid var(--orange);padding-bottom:7px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:25px;font-size:10px;color:#AEB9C1}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a:hover{color:#fff}
+.back-top{color:#E89B70}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:950px){
+ .navigation{gap:17px}
+ .nav-link{font-size:11px}
+ .nav-cta{padding:12px}
+ .product-grid{grid-template-columns:repeat(2,1fr)}
+ .detail-grid{grid-template-columns:repeat(2,1fr)}
+ .services-grid{gap:40px}
+ .process-list{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+ .container{width:calc(100% - 40px)}
+ .nav-container{min-height:75px}
+ .brand-mark{width:39px;height:39px}
+ .brand-text strong{font-size:15px}
+ .navigation{display:none;position:absolute;top:75px;left:0;width:100%;background:#fff;padding:22px 25px 28px;box-shadow:0 15px 25px rgba(0,0,0,.08);flex-direction:column;align-items:flex-start;gap:23px}
+ .navigation.open{display:flex}
+ .nav-link{font-size:13px}
+ .nav-cta{display:none}
+ .menu-toggle{display:block}
+ .page-hero{margin-top:75px;min-height:350px;padding:110px 0 60px}
+ .page-hero h1{font-size:45px;letter-spacing:-2px}
+ .section-padding{padding:75px 0}
+ .section-top{margin-bottom:40px}
+ .section-heading-row{align-items:flex-start;flex-direction:column;gap:20px}
+ .services-grid{grid-template-columns:1fr;gap:40px}
+ .page-cta-inner{align-items:flex-start;flex-direction:column}
+ .footer-main{align-items:flex-start;flex-direction:column}
+ .footer-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:560px){
+ .product-grid,.detail-grid,.process-list{grid-template-columns:1fr}
+ .page-hero h1{font-size:39px}
+ .content-heading h2{font-size:35px}
+ .product-image{height:230px}
+ .service-item{grid-template-columns:42px 1fr;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none;transition:none}
+ *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body class="loading">
+
+<div class="preloader" id="preloader">
+ <div class="loader-content">
+  <div class="loader-symbol"><span></span><span></span><span></span></div>
+  <h2>ATBARON<span>.</span></h2>
+  <p>GLOBAL ENTERPRISES</p>
+  <div class="loader-track"><div class="loader-progress"></div></div>
+ </div>
+</div>
+
+<header class="header" id="header">
+ <div class="container nav-container">
+  <a class="brand" href="index.html">
+   <div class="brand-mark"><img src="images/atbaron-logo.png" alt="ATBARON Global Enterprises logo"></div>
+   <div class="brand-text"><strong>ATBARON</strong><small>GLOBAL ENTERPRISES</small></div>
+  </a>
+
+  <nav class="navigation" id="navigation">
+   <a class="nav-link" href="index.html">Home</a>
+   <a class="nav-link" href="about.html">About Us</a>
+   <a class="nav-link active" href="products.html">Products &amp; Services</a>
+   <a class="nav-link" href="industries.html">Industries</a>
+   <a class="nav-link" href="contact.html">Contact</a>
+  </nav>
+
+  <a class="nav-cta" href="contact.html">Request a Quote </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+   <span></span><span></span>
+  </button>
+ </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+ <div class="container">
+  <span class="eyebrow">PRODUCTS &amp; SERVICES</span>
+  <h1>Materials, expertise and practical solutions.</h1>
+  <p>Explore ATBARON's areas of focus across industrial chemicals, raw materials, regulatory affairs consultancy and chemistry-related services.</p>
+ </div>
+</section>
+
+<section class="products section-padding" id="products">
+ <div class="container">
+
+  <div class="section-top reveal">
+   <span class="eyebrow">WHAT WE DO</span>
+   <span class="section-number">02 / PRODUCTS</span>
+  </div>
+
+  <div class="section-heading-row reveal">
+   <div>
+    <h2>Industrial materials.<br><span>Specialised applications.</span></h2>
+   </div>
+   <p>Our product focus covers key material categories used across different manufacturing and industrial processes. Each enquiry can be considered in relation to its intended application and relevant technical requirements.</p>
+  </div>
+
+  <div class="product-grid">
+
+   <article class="product-card reveal">
+    <div class="product-image paint-image"><span class="product-index">01</span></div>
+    <div class="product-info">
+     <span class="card-category">MATERIAL CATEGORY</span>
+     <h3>Paints &amp; Coatings</h3>
+     <p>Industrial raw materials and chemical inputs for paint and coating applications. These materials form part of production processes where formulation requirements, surface characteristics and intended coating use are important considerations.</p>
+     <a class="card-link" href="contact.html">Make an enquiry </a>
+    </div>
+   </article>
+
+   <article class="product-card reveal">
+    <div class="product-image adhesive-image"><span class="product-index">02</span></div>
+    <div class="product-info">
+     <span class="card-category">MATERIAL CATEGORY</span>
+     <h3>Adhesives</h3>
+     <p>Chemical and raw material categories for industrial adhesive manufacturing and applications. The bonding purpose, materials being joined and production process can help clarify the requirements of an adhesive-related enquiry.</p>
+     <a class="card-link" href="contact.html">Make an enquiry </a>
+    </div>
+   </article>
+
+   <article class="product-card reveal">
+    <div class="product-image ink-image"><span class="product-index">03</span></div>
+    <div class="product-info">
+     <span class="card-category">MATERIAL CATEGORY</span>
+     <h3>Printing Inks</h3>
+     <p>Industrial chemical inputs and raw materials for printing ink applications. Relevant details may include the printing process, substrate, intended use and any available product or formulation specifications.</p>
+     <a class="card-link" href="contact.html">Make an enquiry </a>
+    </div>
+   </article>
+
+   <article class="product-card reveal">
+    <div class="product-image construction-image"><span class="product-index">04</span></div>
+    <div class="product-info">
+     <span class="card-category">MATERIAL CATEGORY</span>
+     <h3>Construction Chemicals</h3>
+     <p>Chemical materials for specialised construction and building applications. Enquiries can outline the project context, intended application and any particular material requirements or specifications.</p>
+     <a class="card-link" href="contact.html">Make an enquiry </a>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="content-band white" id="product-applications">
+ <div class="container">
+  <div class="content-heading reveal">
+   <span class="eyebrow">UNDERSTANDING THE CATEGORIES</span>
+   <h2>Material categories for <span>different processes.</span></h2>
+   <p>The right material depends on its intended application, the production process and the technical requirements of the end product. The categories below describe the areas ATBARON focuses on; specific grades, specifications and availability should be confirmed through an enquiry.</p>
+  </div>
+
+  <div class="detail-grid">
+   <article class="detail-card reveal">
+    <span class="detail-no">01 / COATINGS</span>
+    <h3>Paints &amp; Coatings</h3>
+    <p>Industrial inputs associated with paint and coating formulation and production. Enquiries can include the intended coating application, performance requirements and any known product specification.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">02 / BONDING</span>
+    <h3>Adhesives</h3>
+    <p>Raw material and chemical categories used in adhesive manufacturing and related applications. Share the bonding application and relevant process details when making an enquiry.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">03 / PRINT</span>
+    <h3>Printing Inks</h3>
+    <p>Industrial chemical inputs and raw materials for printing ink applications. Details such as the printing process, substrate and intended use can help define the enquiry.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">04 / BUILDING</span>
+    <h3>Construction Chemicals</h3>
+    <p>Chemical materials used in specialised construction and building applications. Enquiries should identify the application and any relevant project or product requirements.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">05 / SPECIFICATION</span>
+    <h3>Product Information</h3>
+    <p>Where available, provide product names, grades, technical data sheets, safety data sheets or other specifications to help clarify the material being requested.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">06 / ENQUIRIES</span>
+    <h3>Supply Discussions</h3>
+    <p>Share the quantity required, delivery location and expected timeline so that the scope of a supply enquiry can be understood.</p>
+   </article>
+  </div>
+
+  <p class="product-note">Product categories are indicative areas of focus. Specific products, grades, technical suitability, stock and lead times are subject to confirmation.</p>
+ </div>
+</section>
+
+<section class="services section-padding" id="services">
+ <div class="container">
+
+  <div class="section-top reveal">
+   <span class="eyebrow">TECHNICAL EXPERTISE</span>
+   <span class="section-number">03 / SERVICES</span>
+  </div>
+
+  <div class="services-grid">
+
+   <div class="services-intro reveal">
+    <span class="orange-tag">BEYOND MATERIAL SUPPLY</span>
+    <h2>Technical insight.<br><span>Practical solutions.</span></h2>
+    <p>Industrial requirements often extend beyond the supply of materials. Technical understanding, professional consultancy and analytical support can also play an important role in industrial operations.</p>
+    <p>ATBARON's service areas are designed around these complementary needs. The scope of each request can be discussed based on the client's specific requirements.</p>
+    <a class="btn btn-dark" href="contact.html">Discuss Your Requirements </a>
+   </div>
+
+   <div class="service-list">
+
+    <article class="service-item reveal">
+     <div class="service-number">01</div>
+     <div>
+      <h3>Industrial Chemical Supply</h3>
+      <p>Supply enquiries for industrial chemicals and raw materials used in manufacturing and specialised industrial applications. Product details, intended use and quantity expectations help clarify the request.</p>
+     </div>
+    </article>
+
+    <article class="service-item reveal">
+     <div class="service-number">02</div>
+     <div>
+      <h3>Regulatory Affairs Consultancy</h3>
+      <p>Consultancy relating to regulatory affairs within the chemical and industrial sector. Enquiries can outline the product, activity, jurisdiction and particular regulatory matter requiring attention.</p>
+     </div>
+    </article>
+
+    <article class="service-item reveal">
+     <div class="service-number">03</div>
+     <div>
+      <h3>Chemistry &amp; Analytical Services</h3>
+      <p>Professional chemistry and analytical support through specialists, including chartered chemists and analysts. The material, sample, objective and expected analytical output should be described when making an enquiry.</p>
+     </div>
+    </article>
+
+    <article class="service-item reveal">
+     <div class="service-number">04</div>
+     <div>
+      <h3>Industrial Solutions</h3>
+      <p>Technical and material-oriented support discussions addressing the requirements of factories and industrial operations. Share the process challenge or requirement to help establish the scope of the conversation.</p>
+     </div>
+    </article>
+
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="content-band" id="service-detail">
+ <div class="container">
+  <div class="content-heading reveal">
+   <span class="eyebrow">OUR PROFESSIONAL SERVICES</span>
+   <h2>Support that extends <span>beyond materials.</span></h2>
+   <p>Industrial requirements can involve technical, regulatory and analytical considerations in addition to sourcing materials. ATBARON's service areas reflect these complementary needs.</p>
+  </div>
+
+  <div class="detail-grid">
+   <article class="detail-card reveal">
+    <span class="detail-no">SERVICE 01</span>
+    <h3>Industrial Chemical Supply</h3>
+    <p>Enquiries for industrial chemicals and raw materials used in manufacturing and specialised industrial applications. Product details and intended use help define the supply requirement.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">SERVICE 02</span>
+    <h3>Regulatory Affairs Consultancy</h3>
+    <p>Consultancy relating to regulatory affairs within the chemical and industrial sector. The relevant product, activity, jurisdiction and regulatory question should be outlined when making contact.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">SERVICE 03</span>
+    <h3>Chemistry &amp; Analytical Services</h3>
+    <p>Professional chemistry and analytical support involving specialists, including chartered chemists and analysts. The sample, material, objective and required output should be described clearly.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">SERVICE 04</span>
+    <h3>Industrial Solutions</h3>
+    <p>Material-oriented and technical support discussions for factories and industrial operations. Share the process challenge or requirement to help establish the scope of the conversation.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">SERVICE 05</span>
+    <h3>Technical Discussions</h3>
+    <p>Initial conversations to clarify application context, material considerations and the technical information available for a particular requirement.</p>
+   </article>
+
+   <article class="detail-card reveal">
+    <span class="detail-no">SERVICE 06</span>
+    <h3>Requirement Assessment</h3>
+    <p>Organising the information provided by a client so that the nature of a supply, consultancy or analytical request can be understood before next steps are discussed.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="content-band white" id="enquiry-process">
+ <div class="container">
+  <div class="content-heading reveal">
+   <span class="eyebrow">MAKING AN ENQUIRY</span>
+   <h2>Help us understand <span>what you need.</span></h2>
+   <p>A useful enquiry does not need to be complicated. The following information can help make the discussion more focused.</p>
+  </div>
+
+  <div class="process-list">
+   <div class="process-card reveal">
+    <span>STEP 01</span>
+    <strong>Identify the category</strong>
+    <p>Tell us whether your request concerns coatings, adhesives, printing inks, construction chemicals or a service.</p>
+   </div>
+
+   <div class="process-card reveal">
+    <span>STEP 02</span>
+    <strong>Describe the application</strong>
+    <p>Explain how the material or service will be used and the process it needs to support.</p>
+   </div>
+
+   <div class="process-card reveal">
+    <span>STEP 03</span>
+    <strong>Share specifications</strong>
+    <p>Include product names, grades, documents, quantity and timing where known.</p>
+   </div>
+
+   <div class="process-card reveal">
+    <span>STEP 04</span>
+    <strong>Send your details</strong>
+    <p>Use the contact page to send your enquiry and preferred contact information.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page-cta">
+ <div class="container page-cta-inner">
+  <div>
+   <h2>Looking for an industrial material or specialist support?</h2>
+   <p>Send us the details of your requirement so the enquiry can be directed appropriately.</p>
+  </div>
+  <a class="btn btn-primary" href="contact.html">Make an Enquiry </a>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-main">
+   <a class="brand footer-brand" href="index.html">
+    <div class="brand-mark"><img src="images/atbaron-logo.png" alt="ATBARON Global Enterprises logo"></div>
+    <div class="brand-text"><strong>ATBARON</strong><small>GLOBAL ENTERPRISES</small></div>
+   </a>
+   <p>Industrial chemicals, raw materials and technical solutions for industrial applications.</p>
+   <a class="footer-cta" href="contact.html">Start an enquiry</a>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="currentYear"></span> ATBARON GLOBAL ENTERPRISES. All rights reserved.</span>
+   <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products &amp; Services</a>
+    <a href="industries.html">Industries</a>
+    <a href="contact.html">Contact</a>
+   </div>
+   <a class="back-top" href="#">BACK TO TOP ↑</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+const preloader = document.getElementById("preloader");
+
+function hidePreloader(){
+ if(!preloader) return;
+ preloader.classList.add("hide");
+ document.body.classList.remove("loading");
+}
+
+window.addEventListener("load",()=>setTimeout(hidePreloader,350));
+setTimeout(hidePreloader,4000);
+
+const header = document.getElementById("header");
+
+function updateHeader(){
+ if(header) header.classList.toggle("scrolled",window.scrollY > 40);
+}
+
+window.addEventListener("scroll",updateHeader,{passive:true});
+updateHeader();
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+function closeMenu(){
+ navigation.classList.remove("open");
+ menuToggle.classList.remove("active");
+ menuToggle.setAttribute("aria-expanded","false");
+ menuToggle.setAttribute("aria-label","Open navigation menu");
+}
+
+menuToggle.addEventListener("click",()=>{
+ navigation.classList.toggle("open");
+ menuToggle.classList.toggle("active");
+
+ const isOpen = navigation.classList.contains("open");
+ menuToggle.setAttribute("aria-expanded",String(isOpen));
+ menuToggle.setAttribute("aria-label",isOpen ? "Close navigation menu" : "Open navigation menu");
+});
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+ link.addEventListener("click",closeMenu);
+});
+
+document.addEventListener("click",event=>{
+ if(!navigation.contains(event.target) && !menuToggle.contains(event.target)){
+  closeMenu();
+ }
+});
+
+window.addEventListener("resize",()=>{
+ if(window.innerWidth > 768) closeMenu();
+});
+
+const currentPage = (location.pathname.split("/").pop() || "products.html").toLowerCase();
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+ const linkPage = link.getAttribute("href").split("#")[0].toLowerCase();
+ link.classList.toggle("active",linkPage === currentPage);
+});
+
+const revealElements = document.querySelectorAll(".reveal");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if("IntersectionObserver" in window && !reducedMotion){
+ const observer = new IntersectionObserver((entries,observer)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12});
+
+ revealElements.forEach(element=>observer.observe(element));
+}else{
+ revealElements.forEach(element=>element.classList.add("visible"));
+}
+
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
